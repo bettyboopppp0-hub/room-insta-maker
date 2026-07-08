@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ROOM誘導インスタ投稿メーカー｜商品名だけでROOMへの導線が完成</title>
+<style>
+  :root{
+    --bg:#ffffff; --panel:#ffffff; --line:#ececf1; --soft:#f7f7fb;
+    --ink:#1f2330; --sub:#6b7280; --accent:#bf0000; --accent2:#e1306c;
+    --ok:#16a34a; --radius:16px; --shadow:0 6px 24px rgba(20,20,40,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.7;-webkit-text-size-adjust:100%}
+  a{color:var(--accent2)}
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);padding:14px 18px}
+  .wrap{max-width:920px;margin:0 auto;padding:0 16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+  .logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));flex:none}
+  .tag{font-size:12px;color:var(--sub);font-weight:600}
+  main{padding:18px 0 90px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;margin:14px 0;box-shadow:var(--shadow)}
+  h2{font-size:16px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+  .num{width:24px;height:24px;border-radius:8px;background:var(--soft);border:1px solid var(--line);
+    display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--accent);flex:none}
+  .hint{color:var(--sub);font-size:13px;margin:2px 0 12px}
+  label{font-size:13px;font-weight:700;display:block;margin:10px 0 4px}
+  input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;
+    font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+  textarea{resize:vertical;min-height:70px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>*{flex:1;min-width:150px}
+  .btn{appearance:none;border:0;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:800;
+    cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;
+    transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .btn:hover{filter:brightness(1.05)} .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .btn.sm{padding:7px 12px;font-size:13px;border-radius:10px}
+  .btn.big{width:100%;padding:16px;font-size:17px}
+  .post{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;margin:12px 0}
+  .post h3{font-size:15px;margin:0 0 2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .fw{display:inline-block;font-size:11px;font-weight:800;color:var(--accent2);background:#fdf0f5;
+    border:1px solid #f6d3e2;border-radius:999px;padding:2px 10px}
+  .fw.reel{color:#8a3ab9;background:#f5f0fa;border-color:#e7dcf3}
+  .fw.story{color:#0e7490;background:#effafc;border-color:#cdeef4}
+  .out{white-space:pre-wrap;background:var(--soft);border:1px solid var(--line);border-radius:12px;
+    padding:12px;font-size:13.5px;max-height:300px;overflow:auto}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .pill{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:13px}
+  .muted{color:var(--sub);font-size:12px}
+  .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;
+    padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transition:.3s;pointer-events:none;z-index:99}
+  .toast.show{opacity:.95}
+  .steps{counter-reset:st;list-style:none;padding:0;margin:8px 0}
+  .steps li{position:relative;padding-left:34px;margin:10px 0;font-size:14px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:2px;width:24px;height:24px;
+    border-radius:8px;background:var(--soft);border:1px solid var(--line);display:flex;align-items:center;
+    justify-content:center;font-size:13px;font-weight:800;color:var(--accent)}
+  .footer{text-align:center;color:var(--sub);font-size:12px;margin-top:24px}
+  .notice{font-size:12.5px;color:var(--sub);background:var(--soft);border:1px solid var(--line);
+    border-radius:12px;padding:10px 12px;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap brand">
+    <div class="logo"></div>
+    <div>
+      ROOM誘導インスタ投稿メーカー
+      <div class="tag">商品名を入れるだけで「フィード文・リール台本・ストーリーズ文・ハッシュタグ」を一括生成</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. 商品入力 -->
+  <section class="card">
+    <h2><span class="num">1</span>紹介したい商品を入れる</h2>
+    <div class="hint">楽天アプリの「共有」からコピーした文を貼り付けると、商品名を自動で読み取ります。手で入力してもOK。</div>
+    <label>楽天アプリの共有テキスト（貼り付け）</label>
+    <textarea id="share" placeholder="例：【ふるさと納税】訳あり シャインマスカット 2房…&#10;https://item.rakuten.co.jp/..."></textarea>
+    <div class="row">
+      <div>
+        <label>商品名（短くてOK）</label>
+        <input id="product" placeholder="例：着るだけ骨盤ケアレギンス" />
+      </div>
+      <div>
+        <label>ジャンル</label>
+        <select id="genre">
+          <option value="diet">ダイエット・美容</option>
+          <option value="baby">子育て・ベビー</option>
+          <option value="life">暮らし・便利グッズ</option>
+          <option value="food">食品・スイーツ</option>
+          <option value="fashion">ファッション</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>推しポイント（1つでOK・「、」区切りで3つまで）</label>
+        <input id="points" placeholder="例：履くだけ、産後でも楽、洗濯機OK" />
+      </div>
+      <div>
+        <label>届けたい人</label>
+        <input id="target" placeholder="例：産後太りが気になるママ" />
+      </div>
+    </div>
+    <label>あなたの楽天ROOMのURL（保存されます）</label>
+    <input id="roomurl" placeholder="https://room.rakuten.co.jp/..." />
+    <div style="margin-top:14px">
+      <button class="btn big" id="go">投稿セットを生成する</button>
+    </div>
+    <div class="notice">💡 インスタのキャプションにはリンクを貼れないので、フィード投稿は「プロフィールのリンクから」と誘導し、ストーリーズにはリンクスタンプでROOMのURLを貼るのが基本の流れです。このツールはその形で文章を作ります。</div>
+  </section>
+
+  <!-- 2. 結果 -->
+  <section class="card" id="result" style="display:none">
+    <h2><span class="num">2</span>できあがり（コピーして使ってね）</h2>
+    <div class="hint">「別の案にする」を押すと、ちがう言い回しで作り直します。</div>
+    <div id="posts"></div>
+    <div class="btnrow">
+      <button class="btn ghost" id="regen">🔄 全部べつの案にする</button>
+    </div>
+  </section>
+
+  <!-- 3. 使い方 -->
+  <section class="card">
+    <h2><span class="num">3</span>ROOMにアクセスを流すコツ</h2>
+    <ol class="steps">
+      <li><b>インスタのプロフィールにROOMのURLを貼る</b>（1回だけ。ここが受け皿になります）</li>
+      <li>フィード投稿かリールを投稿（このツールの文をコピペ）</li>
+      <li>同じ日にストーリーズを上げて、<b>リンクスタンプ</b>にROOMのURLを設定</li>
+      <li>ROOM側にも同じ商品を「コレ！」付きで投稿（このツールのコレ！文をコピペ）</li>
+      <li>これを週2〜3回くり返すと、インスタ→ROOMの流れが育ちます</li>
+    </ol>
+  </section>
+
+  <div class="footer">※投稿にはPR表記（#PR や「アフィリエイト広告を利用しています」）を忘れずに。生成文には自動で入ります。</div>
+</main>
+
+<div class="toast" id="toast">コピーしました</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var DEFAULT_ROOM = "https://room.rakuten.co.jp/room_c68098b973/items";
+
+  /* ---------- 保存・復元 ---------- */
+  var KEYS = ["product","genre","points","target","roomurl"];
+  KEYS.forEach(function(k){
+    var v = localStorage.getItem("rim_"+k);
+    if(v) $(k).value = v;
+    $(k).addEventListener("change", function(){ localStorage.setItem("rim_"+k, $(k).value); });
+  });
+  if(!$("roomurl").value) $("roomurl").value = DEFAULT_ROOM;
+
+  /* ---------- 楽天共有テキストの解析 ---------- */
+  $("share").addEventListener("input", function(){
+    var t = $("share").value;
+    if(!t) return;
+    var name = t.replace(/https?:\/\/\S+/g, "").replace(/\s+/g, " ").trim();
+    name = name.replace(/^【楽天市場】/, "").replace(/[:：]\s*$/, "");
+    // 長すぎる商品名はスペースや記号で前半だけ使う
+    if(name.length > 30){
+      var cut = name.split(/[ 　\/｜|【】\[\]]/).filter(function(s){return s.length>=3;});
+      if(cut.length) name = cut[0];
+      if(name.length > 30) name = name.slice(0, 28) + "…";
+    }
+    if(name){ $("product").value = name; localStorage.setItem("rim_product", name); }
+  });
+
+  /* ---------- テンプレート ---------- */
+  function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+  var GENRE = {
+    diet:{
+      emoji:"🩷", who:"産後太りが気になるママ",
+      hook:["正直、これナシでは戻れなかった…","産後の体型、諦めかけてた私が救われたやつ","「痩せたいけど時間ない」ママ、これ見て"],
+      empathy:["育児中って、自分のことは全部あとまわしになりますよね。","運動する時間なんてない！が本音のママ、多いはず。","鏡を見るたびちょっとため息…私もそうでした。"],
+      tags:["#産後ダイエット","#ママダイエット","#産後太り","#ずぼらダイエット","#痩せたい","#ダイエット仲間募集","#楽天room","#楽天roomに載せてます","#ママの味方","#自分磨き"]
+    },
+    baby:{
+      emoji:"👶", who:"毎日がんばるママ・パパ",
+      hook:["これ知らずに育児してたの、もったいなかった","買ってよかった育児グッズ、堂々の1位","ワンオペの救世主、見つけました"],
+      empathy:["育児って、ほんの少しの「ラク」が本当にありがたい。","毎日おつかれさまです。少しでも手が空くって最高ですよね。","「もっと早く買えばよかった」って言いたくなるやつです。"],
+      tags:["#育児グッズ","#買ってよかった育児用品","#ベビー用品","#赤ちゃんのいる暮らし","#ママの味方","#ワンオペ育児","#楽天room","#楽天roomに載せてます","#子育てグッズ","#出産準備"]
+    },
+    life:{
+      emoji:"✨", who:"忙しい毎日を送る人",
+      hook:["QOL爆上がりした便利グッズ、これです","もっと早く出会いたかった…","家事の「めんどくさい」が1個消えました"],
+      empathy:["毎日の家事、少しでもラクしたいですよね。","便利グッズって当たり外れあるけど、これは当たりでした。","時間って、こういう小さい工夫で生まれるんだなと実感。"],
+      tags:["#便利グッズ","#暮らしを整える","#買ってよかった","#時短家事","#QOL爆上がり","#楽天room","#楽天roomに載せてます","#楽天購入品","#暮らしの工夫","#家事ラク"]
+    },
+    food:{
+      emoji:"🍰", who:"おいしいもの好きな人",
+      hook:["これ、リピ確定でした🤤","冷蔵庫にあると幸せなやつ","がんばった日のご褒美、決まりました"],
+      empathy:["疲れた日って、おいしいものがいちばんの回復薬ですよね。","お取り寄せって、開ける瞬間からもう楽しい。","家族みんなで取り合いになりました…！"],
+      tags:["#お取り寄せグルメ","#お取り寄せスイーツ","#楽天グルメ","#おうちカフェ","#ご褒美スイーツ","#楽天room","#楽天roomに載せてます","#楽天購入品","#リピ買い","#グルメ好きな人と繋がりたい"]
+    },
+    fashion:{
+      emoji:"👗", who:"おしゃれを楽しみたい人",
+      hook:["プチプラに見えないって褒められたやつ","着回し無限のこれ、教えたい","ママでもおしゃれ諦めなくていいんです"],
+      empathy:["子どもといると、服選びは「動きやすさ」優先になりがち。","でもたまには「かわいい」も着たいですよね。","楽ちんなのにきちんと見え、最強です。"],
+      tags:["#プチプラコーデ","#ママコーデ","#楽天ファッション","#着回しコーデ","#大人カジュアル","#楽天room","#楽天roomに載せてます","#楽天購入品","#低身長コーデ","#今日のコーデ"]
+    }
+  };
+
+  function ctx(){
+    var product = $("product").value.trim() || "この商品";
+    var g = GENRE[$("genre").value] || GENRE.life;
+    var pts = $("points").value.split(/[、,]/).map(function(s){return s.trim();}).filter(Boolean);
+    if(!pts.length) pts = ["使ってみて本当によかった"];
+    var target = $("target").value.trim() || g.who;
+    var room = $("roomurl").value.trim() || DEFAULT_ROOM;
+    return {product:product, g:g, pts:pts, target:target, room:room};
+  }
+
+  function ptLines(pts){
+    var marks = ["✅","✅","✅"];
+    return pts.slice(0,3).map(function(p,i){ return marks[i]+" "+p; }).join("\n");
+  }
+
+  /* ---------- 各投稿の生成 ---------- */
+  function feedPost(c){
+    var hook = pick(c.g.hook);
+    var emp = pick(c.g.empathy);
+    var cta = pick([
+      "この商品は楽天ROOMに載せています🛒\n▶ プロフィールのリンクから見られます",
+      "詳しくは楽天ROOMにまとめました🛒\n▶ プロフィールのURLからどうぞ",
+      "「どこで買えるの？」→ 楽天ROOMに置いてます🛒\n▶ プロフィールのリンクからチェック"
+    ]);
+    var tags = c.g.tags.slice(0,8).concat(["#PR"]).join(" ");
+    return hook + "\n\n" + emp + "\n\n" +
+      c.g.emoji + " " + c.product + "\n" + ptLines(c.pts) + "\n\n" +
+      c.target + "に届けたい一品です。\n\n" + cta + "\n\n" +
+      tags + "\n\n※アフィリエイト広告を利用しています";
+  }
+
+  function reelScript(c){
+    var hook = pick(c.g.hook);
+    return "🎬 リール台本（30秒）\n\n" +
+      "【0-3秒 つかみ】\n「" + hook + "」\n（商品をドンと見せる／テロップ大きめ）\n\n" +
+      "【3-15秒 本編】\n" + c.product + "の推しポイントをテンポよく：\n" + ptLines(c.pts) + "\n（1ポイント3〜4秒、使っている様子を撮る）\n\n" +
+      "【15-25秒 共感】\n「" + pick(c.g.empathy) + "」\n（自分の体験をひとこと添える）\n\n" +
+      "【25-30秒 締め・CTA】\n「詳しくはプロフィールの楽天ROOMから🛒」\n（保存を促すテロップ：あとで見返す人は保存してね📌）\n\n" +
+      "キャプション用：\n" + c.product + " " + c.g.emoji + "\n" + c.g.tags.slice(0,6).join(" ") + " #PR";
+  }
+
+  function storyPosts(c){
+    var a = "【ストーリーズ 1枚目】\n" + pick([
+        "これ、聞かれること多いので紹介します👇",
+        "最近の買ってよかった、発表します🎉",
+        "フィードで紹介したこれ、リンク貼っておきます👇"
+      ]) + "\n\n" + c.g.emoji + " " + c.product + "\n" + c.pts[0] + "！\n\n" +
+      "🔗 リンクスタンプにこのURLを設定：\n" + c.room;
+    var b = "【ストーリーズ 2枚目（アンケート型）】\n" +
+      "「" + c.product + "、気になる？」\n" +
+      "👉 アンケートスタンプ：『気になる！』『もう持ってる』\n\n" +
+      "→ 結果発表のストーリーズで\n「気になる人はここから見てね🛒」＋リンクスタンプ\n" + c.room;
+    return a + "\n\n" + b;
+  }
+
+  function roomCollect(c){
+    var opening = pick([
+      "これ、本当に買ってよかったです！",
+      "リピ確定のお気に入りです♡",
+      "ずっと探してた理想のやつ、見つけました！"
+    ]);
+    return opening + "\n\n" + c.product + "は、" + c.pts.join("、") + "なところがお気に入り。\n" +
+      c.target + "に特におすすめしたいです" + c.g.emoji + "\n\n" +
+      "インスタでも詳しく紹介しています！気になった方はぜひチェックしてみてください✨";
+  }
+
+  function profileLine(c){
+    return pick([
+      "🛒 愛用品は楽天ROOMにまとめてます👇",
+      "🛒 買ってよかったもの一覧はこちら👇",
+      "🛒 紹介したアイテムはぜんぶROOMに👇"
+    ]) + "\n" + c.room;
+  }
+
+  /* ---------- 描画 ---------- */
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  function block(title, badge, badgeClass, text){
+    var d = document.createElement("div");
+    d.className = "post";
+    d.innerHTML = '<h3>' + esc(title) + ' <span class="fw ' + badgeClass + '">' + esc(badge) + '</span></h3>' +
+      '<div class="out"></div>' +
+      '<div class="btnrow"><button class="btn sm">📋 コピー</button></div>';
+    d.querySelector(".out").textContent = text;
+    d.querySelector("button").addEventListener("click", function(){
+      navigator.clipboard.writeText(text).then(showToast, function(){
+        var ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta); showToast();
+      });
+    });
+    return d;
+  }
+
+  function showToast(){
+    var t = $("toast");
+    t.classList.add("show");
+    setTimeout(function(){ t.classList.remove("show"); }, 1600);
+  }
+
+  function generate(){
+    var c = ctx();
+    var wrap = $("posts");
+    wrap.innerHTML = "";
+    wrap.appendChild(block("フィード投稿（キャプション）", "フィード", "", feedPost(c)));
+    wrap.appendChild(block("リール台本（30秒）", "リール", "reel", reelScript(c)));
+    wrap.appendChild(block("ストーリーズ（リンクスタンプ用）", "ストーリーズ", "story", storyPosts(c)));
+    wrap.appendChild(block("楽天ROOMの「コレ！」文", "ROOM側", "", roomCollect(c)));
+    wrap.appendChild(block("プロフィール用の誘導文（1回だけ設定）", "プロフィール", "story", profileLine(c)));
+    $("result").style.display = "";
+    $("result").scrollIntoView({behavior:"smooth"});
+  }
+
+  $("go").addEventListener("click", function(){
+    KEYS.forEach(function(k){ localStorage.setItem("rim_"+k, $(k).value); });
+    generate();
+  });
+  $("regen").addEventListener("click", generate);
+})();
+</script>
+</body>
+</html>
